@@ -10,7 +10,7 @@
  ******************************************************************************
  * @attention
  *
- * Copyright (c) 2020-2024 STMicroelectronics.
+ * Copyright (c) 2020-2023 STMicroelectronics.
  * All rights reserved.
  *
  * This software is licensed under terms that can be found in the LICENSE file
@@ -23,12 +23,14 @@
 /* Includes */
 #include <sys/stat.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <errno.h>
 #include <stdio.h>
 #include <signal.h>
 #include <time.h>
 #include <sys/time.h>
 #include <sys/times.h>
+#include "stm32u5xx_hal.h"
 
 
 /* Variables */
@@ -62,6 +64,23 @@ void _exit (int status)
 {
   _kill(status, -1);
   while (1) {}    /* Make sure we hang here */
+}
+
+__attribute__((weak)) int _gettimeofday(struct timeval *tv, void *tzvp)
+{
+  (void)tzvp;
+
+  if (tv == NULL)
+  {
+    errno = EINVAL;
+    return -1;
+  }
+
+  /* Return uptime-based wall time in the absence of an RTC-backed implementation. */
+  uint32_t ms = HAL_GetTick();
+  tv->tv_sec = (time_t)(ms / 1000U);
+  tv->tv_usec = (suseconds_t)((ms % 1000U) * 1000U);
+  return 0;
 }
 
 __attribute__((weak)) int _read(int file, char *ptr, int len)
