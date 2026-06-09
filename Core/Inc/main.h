@@ -7,7 +7,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2023 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -57,27 +57,34 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define LCD_DISP_EN_Pin GPIO_PIN_4
+#define AUDIO_ENABLE_Pin GPIO_PIN_3
+#define AUDIO_ENABLE_GPIO_Port GPIOE
+#define COM1_DE_Pin GPIO_PIN_4
+#define COM1_DE_GPIO_Port GPIOE
+#define COM1_TX_Pin GPIO_PIN_0
+#define COM1_TX_GPIO_Port GPIOF
+#define COM1_RX_Pin GPIO_PIN_1
+#define COM1_RX_GPIO_Port GPIOF
+#define PW_LEDB_Pin GPIO_PIN_4
+#define PW_LEDB_GPIO_Port GPIOA
+#define PW_SW_Pin GPIO_PIN_5
+#define PW_SW_GPIO_Port GPIOA
+#define PW_SW_EXTI_IRQn EXTI5_IRQn
+#define PW_LEDG_Pin GPIO_PIN_7
+#define PW_LEDG_GPIO_Port GPIOA
+#define PW_LEDR_Pin GPIO_PIN_0
+#define PW_LEDR_GPIO_Port GPIOB
+#define LCD_BL_CTRL_Pin GPIO_PIN_1
+#define LCD_BL_CTRL_GPIO_Port GPIOB
+#define TP_IRQ_Pin GPIO_PIN_1
+#define TP_IRQ_GPIO_Port GPIOG
+#define TP_IRQ_EXTI_IRQn EXTI1_IRQn
+#define LCD_DISP_EN_Pin GPIO_PIN_15
 #define LCD_DISP_EN_GPIO_Port GPIOE
-#define TP_IRQ_Pin GPIO_PIN_5
-#define TP_IRQ_GPIO_Port GPIOE
-#define TP_IRQ_EXTI_IRQn EXTI5_IRQn
-#define LCD_BL_CTRL_Pin GPIO_PIN_6
-#define LCD_BL_CTRL_GPIO_Port GPIOE
-#define USER_BUTTON_Pin GPIO_PIN_13
-#define USER_BUTTON_GPIO_Port GPIOC
-#define VSYNC_FREQ_Pin GPIO_PIN_0
-#define VSYNC_FREQ_GPIO_Port GPIOC
-#define RENDER_TIME_Pin GPIO_PIN_10
-#define RENDER_TIME_GPIO_Port GPIOC
-#define FRAME_RATE_Pin GPIO_PIN_11
-#define FRAME_RATE_GPIO_Port GPIOC
-#define MCU_ACTIVE_Pin GPIO_PIN_12
-#define MCU_ACTIVE_GPIO_Port GPIOC
-#define USER_LD2_RED_Pin GPIO_PIN_2
-#define USER_LD2_RED_GPIO_Port GPIOD
-#define USER_LD3_GREEN_Pin GPIO_PIN_4
-#define USER_LD3_GREEN_GPIO_Port GPIOD
+#define BOOTSEL_Pin GPIO_PIN_3
+#define BOOTSEL_GPIO_Port GPIOH
+#define BUZZER_Pin GPIO_PIN_8
+#define BUZZER_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
