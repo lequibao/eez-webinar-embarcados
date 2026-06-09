@@ -1,55 +1,45 @@
-/Debug/
-/Release/
+# CubeMX
+backup_*.ioc
 
-# Prerequisites
+# CubeIDE
+.settings/
+Debug/
+Release/
+
+# CMake
+build/*
+
+.docker-build-output/
+
+.venv/
+
+docs/reference/*
+
+# Per-deployment secrets — never commit. Copy auth_secret.h.example to
+# auth_secret.h and fill in the production key.
+Application/Core/Inc/auth_secret.h
+tools/auth/auth_master_key.hex
+
+# Vendored STM32 HAL user-manual help files (large binaries)
+*.chm
+
+# Build artifacts
 *.d
-
-# Object files
 *.o
 *.ko
 *.obj
 *.elf
-
-# Linker output
 *.ilk
 *.map
 *.exp
-
-# Precompiled Headers
 *.gch
 *.pch
-
-# Libraries
 *.lib
 *.a
 *.la
 *.lo
-
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
-
-# Debug files
-*.dSYM/
 *.su
 *.idb
 *.pdb
-
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
+*.out
+*.hex

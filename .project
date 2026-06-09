@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name>STM32U5G9J-DK2-ThreadX</name>
+	<name>STM32U5G9J-DK2</name>
 	<comment></comment>
 	<projects>
 	</projects>
@@ -20,10 +20,11 @@
 	</buildSpec>
 	<natures>
 		<nature>com.st.stm32cube.ide.mcu.MCUProjectNature</nature>
-		<nature>com.st.stm32cube.ide.mcu.MCUCubeProjectNature</nature>
 		<nature>org.eclipse.cdt.core.cnature</nature>
 		<nature>org.eclipse.cdt.core.ccnature</nature>
 		<nature>com.st.stm32cube.ide.mcu.MCUCubeIdeServicesRevAev2ProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUNonUnderRootProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUCubeProjectNature</nature>
 		<nature>com.st.stm32cube.ide.mcu.MCUAdvancedStructureProjectNature</nature>
 		<nature>com.st.stm32cube.ide.mcu.MCUEndUserDisabledTrustZoneProjectNature</nature>
 		<nature>com.st.stm32cube.ide.mcu.MCUNonSecureProjectNature</nature>
@@ -32,4 +33,41 @@
 		<nature>org.eclipse.cdt.managedbuilder.core.managedBuildNature</nature>
 		<nature>org.eclipse.cdt.managedbuilder.core.ScannerConfigNature</nature>
 	</natures>
+	<linkedResources>
+		<link>
+			<name>EMBARCADOS.ioc</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/EMBARCADOS.ioc</locationURI>
+		</link>
+		<link>
+			<name>STM32U5G9xx_FLASH.ld</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/STM32U5G9xx_FLASH.ld</locationURI>
+		</link>
+		<link>
+			<name>Application/Core/app_freertos.c</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/Core/Src/app_freertos.c</locationURI>
+		</link>
+		<link>
+			<name>Application/Core/main.c</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/Core/Src/main.c</locationURI>
+		</link>
+		<link>
+			<name>Application/Core/stm32u5xx_hal_msp.c</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/Core/Src/stm32u5xx_hal_msp.c</locationURI>
+		</link>
+		<link>
+			<name>Application/Core/stm32u5xx_hal_timebase_tim.c</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/Core/Src/stm32u5xx_hal_timebase_tim.c</locationURI>
+		</link>
+		<link>
+			<name>Application/Core/stm32u5xx_it.c</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/Core/Src/stm32u5xx_it.c</locationURI>
+		</link>
+	</linkedResources>
 </projectDescription>
