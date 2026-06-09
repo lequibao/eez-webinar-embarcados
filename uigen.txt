@@ -1,0 +1,88 @@
+#if defined(EEZ_FOR_LVGL)
+#include <eez/core/vars.h>
+#endif
+
+#include "screens.h"   /* enum ScreensEnum must be complete before ui.h */
+#include "ui.h"
+#include "images.h"
+#include "actions.h"
+#include "vars.h"
+
+//${eez-studio GUI_ASSETS_DEF}
+
+//${eez-studio LVGL_NATIVE_VARS_TABLE_DEF}
+
+//${eez-studio LVGL_ACTIONS_ARRAY_DEF}
+
+/* ---- Screen loaders (always defined) --------------------------------- *
+ * Available in both EEZ_FOR_LVGL and non-flow builds so any caller can
+ * switch screens regardless of which runtime drives ui_tick(). Under flow,
+ * eez_flow_tick still updates g_currentScreen from flow components;
+ * direct calls to these helpers update LVGL immediately.                  */
+
+#include <stdbool.h>
+#include <string.h>
+
+static int16_t s_currentScreen = -1;
+
+static lv_obj_t *get_lvgl_obj_from_index(int32_t index) {
+    if (index < 0) {
+        return NULL;
+    }
+    return ((lv_obj_t **)&objects)[index];
+}
+
+static void load_screen_impl(enum ScreensEnum screenId, bool animated) {
+    s_currentScreen = (int16_t)screenId - 1;
+    lv_obj_t *screen = get_lvgl_obj_from_index(s_currentScreen);
+    if (screen == NULL) {
+        s_currentScreen = -1;
+        return;
+    }
+    if (objects.leftsidebar != NULL) {
+        lv_obj_set_parent(objects.leftsidebar, lv_layer_top());
+    }
+    if (animated) {
+        lv_scr_load_anim(screen, LV_SCR_LOAD_ANIM_FADE_IN, 200, 0, false);
+    } else {
+        lv_scr_load(screen);
+    }
+}
+
+void loadScreen(enum ScreensEnum screenId)          { load_screen_impl(screenId, true);  }
+void loadScreenImmediate(enum ScreensEnum screenId) { load_screen_impl(screenId, false); }
+
+void showOverlayHostScreen(void) {
+    s_currentScreen = -1;
+    if (objects.overlayscreen != NULL) {
+        lv_scr_load(objects.overlayscreen);
+    }
+}
+
+/* ---- ui_init / ui_tick: mode-specific -------------------------------- */
+#if defined(EEZ_FOR_LVGL)
+
+void ui_init() {
+    eez_flow_init(assets, sizeof(assets), (lv_obj_t **)&objects, sizeof(objects), images, sizeof(images), actions);
+    showOverlayHostScreen();
+    //${eez-studio LVGL_LOAD_FIRST_SCREEN}
+}
+
+void ui_tick() {
+    eez_flow_tick();
+    tick_screen(g_currentScreen);
+}
+
+#else
+
+void ui_init() {
+    create_screens();
+    showOverlayHostScreen();
+    //${eez-studio LVGL_LOAD_FIRST_SCREEN}
+}
+
+void ui_tick() {
+    tick_screen(s_currentScreen);
+}
+
+#endif
